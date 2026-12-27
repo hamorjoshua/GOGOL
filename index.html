@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/png" href="./icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preload" as="image" href="./src/ui/art/winter.webp" />
+    <link rel="preload" as="image" href="./src/ui/art/cast.webp" />
+  </head>
+  <body>
+    <div id="app">
+      <header><div class="mast"></div></header>
+      <main></main>
+    </div>
+    <dialog aria-labelledby="dialog-title">
+      <div class="top"><h2 id="dialog-title"></h2><button class="round" data-act="close" autofocus aria-label="Close">×</button></div>
+      <article></article>
+    </dialog>
+    <div class="announce" role="status" aria-live="polite"></div>
+    <div id="toast" hidden></div>
+    <aside id="game-update" hidden>
+      <span role="status">A new version is ready</span><button>Load update</button>
+    </aside>
+    <script type="module" src="/src/ui/game.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,723 @@
+dialog {
+  width: min(476px, calc(100% - 26px));
+  max-height: min(86dvh, calc(100dvh - var(--t) - var(--b) - 28px));
+  border: 1px solid #e2ba76;
+  border-radius: 12px;
+  box-shadow: 0 22px 70px #010f10aa;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #04181cc4;
+  backdrop-filter: blur(3px);
+}
+dialog .top {
+  position: sticky;
+  top: 0;
+  padding: 8px 12px 8px 22px;
+  background: var(--jade);
+  color: var(--ivory);
+  border-bottom: 2px solid #be9656;
+  z-index: 3;
+}
+dialog h2 {
+  font-size: 1.54rem;
+}
+dialog .round {
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--gold);
+  width: 44px;
+}
+dialog article {
+  padding: 22px;
+}
+dialog p {
+  margin: 8px 0 14px;
+  line-height: 1.44;
+  font-size: 0.985rem;
+}
+dialog h3 {
+  color: var(--wine);
+}
+dialog .mark {
+  width: 25px;
+}
+.intro {
+  gap: 18px;
+  margin: 0 0 20px;
+}
+.intro .coin {
+  width: 79px;
+  height: 79px;
+}
+.intro p {
+  margin: 4px 0 0;
+}
+.legendfull {
+  gap: 6px;
+  font-size: 0.9rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.guest,
+.entry {
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #915d2f40;
+}
+.guest .coin {
+  width: 38px;
+  height: 38px;
+}
+.guest b {
+  flex: 1;
+}
+.entry b:last-child {
+  white-space: nowrap;
+  color: var(--wine);
+}
+dialog .primary {
+  margin-top: 14px;
+  background: linear-gradient(#20564e, #103936);
+  color: var(--ivory);
+  box-shadow: 0 2px #082020;
+}
+.secondary,
+.choices button,
+.opts button,
+.levels button {
+  width: 100%;
+  color: #512718;
+  min-height: 46px;
+  border-color: #97683b99;
+  background: #fffaed55;
+  padding: 7px;
+}
+.secondary {
+  margin-top: 12px;
+}
+.levels {
+  gap: 5px;
+}
+.levels button {
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 4px;
+}
+.levels button small {
+  font-weight: 450;
+}
+.levels button[aria-pressed='true'] {
+  background: var(--wine);
+  color: var(--ivory);
+}
+.dim,
+.record .visitors {
+  font-size: 0.92rem;
+  color: #714930;
+}
+.opts {
+  display: grid;
+  gap: 10px;
+}
+.opts button {
+  justify-content: space-between;
+  padding: 9px 12px;
+  text-align: left;
+}
+.opts b {
+  white-space: nowrap;
+}
+.opts button:active,
+.secondary:active,
+.choices button:active {
+  background: #f2d494;
+}
+.tally {
+  margin-top: 12px;
+}
+details {
+  padding-block: 12px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--wine);
+}
+.record {
+  border-block-start: 1px solid #946b4454;
+  padding: 10px;
+}
+.record h3 {
+  margin: 6px 0;
+}
+.record h3 span {
+  float: right;
+}
+.record.today {
+  background: #fff8e6ad;
+  box-shadow: inset 4px 0 var(--wine);
+  scroll-margin: 68px;
+}
+@media (min-width: 901px) and (max-height: 780px) {
+  :root {
+    --max: min(1090px, max(906px, 138dvh));
+  }
+  main {
+    padding-block: 12px 19px;
+    column-gap: 32px;
+  }
+  header {
+    height: clamp(82px, 14.5dvh, 112px);
+  }
+  .heading {
+    margin-bottom: 4px;
+  }
+  .action {
+    min-height: 138px;
+    padding-top: 10px;
+  }
+  .night {
+    padding: 15px 20px;
+    margin-block: 10px;
+    gap: 8px;
+  }
+  .eventtext {
+    gap: 6px;
+  }
+  .pair .coin {
+    width: 41px;
+    height: 41px;
+  }
+  .village {
+    padding-bottom: 4px;
+  }
+  .players {
+    padding-top: 7px;
+  }
+  .selecting .action {
+    gap: 5px;
+  }
+  .selecting .actiontext p {
+    font-size: 0.87rem;
+  }
+  .actiontext {
+    gap: 4px;
+  }
+  .score {
+    padding-top: 0;
+  }
+  .bar {
+    margin: 8px 0;
+  }
+}
+@media (max-width: 900px) {
+  :root {
+    --pad: clamp(10px, 3.7vw, 24px);
+  }
+  header {
+    height: clamp(85px, 15dvh, 144px);
+  }
+  main,
+  .finished {
+    width: min(calc(100% - 2 * var(--pad)), 667px);
+    grid-template-areas: 'score' 'village' 'night' 'players' 'action';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto;
+    align-content: space-evenly;
+    gap: 12px;
+    padding: 12px 0 18px;
+    min-height: calc(100dvh - clamp(85px, 15dvh, 144px) - var(--t) - var(--b));
+  }
+  .score {
+    padding: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+  .bank {
+    grid-column: 1/-1;
+    grid-row: 1;
+    height: 32px;
+  }
+  .figures {
+    grid-area: 2 / 1;
+    gap: 6px;
+  }
+  .figures strong {
+    font-size: 1.7rem;
+  }
+  .figures span {
+    font-size: 1.16rem;
+  }
+  .bar {
+    margin: 0 0 0 20px;
+  }
+  .byline {
+    display: none;
+  }
+  .heading {
+    margin-bottom: 6px;
+  }
+  .village,
+  .players {
+    padding: 0;
+  }
+  .night {
+    margin: 4px 0;
+    padding: 16px 18px;
+    gap: 16px;
+    flex-wrap: nowrap;
+  }
+  .eventtext {
+    width: auto;
+    flex: 1;
+    gap: 4px;
+  }
+  .eventtext strong {
+    font-size: 1.06rem;
+  }
+  .calendar {
+    position: static;
+  }
+  .action {
+    padding-top: 12px;
+    min-height: 0;
+    gap: 9px;
+  }
+  .actiontext {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .actiontext .kicker {
+    font-size: 0.76rem;
+  }
+  .actiontext b {
+    font-size: 1.06rem;
+  }
+  .advice {
+    align-self: center;
+    width: 100%;
+  }
+  .actiontext p,
+  .selecting .actiontext p {
+    font-size: 0.92rem;
+  }
+  .selecting .action {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    background: linear-gradient(0deg, #09272b 80%, #103337);
+    padding: 12px var(--pad) max(14px, var(--b));
+    margin: 0 calc(-1 * var(--pad)) calc(-18px - var(--b));
+    border-top: 1px solid var(--hair);
+    box-shadow: 0 -6px 16px #061d2270;
+  }
+  .selecting .action > .cancel {
+    position: absolute;
+    top: 3px;
+    right: var(--pad);
+    min-height: 32px;
+    padding: 0 5px;
+    font-size: 0.88rem;
+    background: none;
+    border: 0;
+  }
+  .selecting .actiontext p {
+    line-height: 1.3;
+  }
+  .final {
+    min-height: 132px;
+  }
+}
+@media (max-width: 600px) {
+  :root {
+    --pad: clamp(9px, 3vw, 17px);
+  }
+  header {
+    height: clamp(74px, 12.7dvh, 116px);
+    background-position:
+      center,
+      center,
+      53% 53%;
+    background-image:
+      linear-gradient(90deg, #06171cd9, #081b20a0 26%, transparent 58%, #061b207c),
+      linear-gradient(0deg, #0d252af5, transparent 36%), url('./art/winter.webp');
+  }
+  .mast {
+    gap: 4px;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 8.25vw, 2.55rem);
+    text-shadow: 0 2px 4px #15120b;
+  }
+  .brand {
+    gap: 5px;
+  }
+  .brand img {
+    width: clamp(34px, 11vw, 48px);
+  }
+  nav {
+    gap: 0;
+  }
+  .tool {
+    position: relative;
+    width: 43px;
+    min-width: 40px;
+    height: 44px;
+    border: none;
+    box-shadow: none;
+    background: none;
+    isolation: isolate;
+    color: #ffe2aa;
+  }
+  .tool:before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1px solid #ebc7848c;
+    z-index: -1;
+    background: #0a252adc;
+  }
+  .tool svg {
+    width: 20px;
+    height: 20px;
+  }
+  main,
+  .finished {
+    gap: clamp(6px, 1.1dvh, 12px);
+    padding-block: 8px 16px;
+    min-height: calc(100dvh - clamp(74px, 12.7dvh, 116px) - var(--t) - var(--b));
+  }
+  .bank {
+    height: 25px;
+    font-size: 0.78rem;
+    gap: 5px;
+  }
+  .bank > svg {
+    width: 18px;
+  }
+  .timetag {
+    font-size: 0.89rem;
+  }
+  .bar {
+    height: 6px;
+    margin-left: 14px;
+  }
+  .figures strong {
+    font-size: 1.49rem;
+  }
+  .figures span {
+    font-size: 1.08rem;
+  }
+  .heading {
+    min-height: 35px;
+    height: 36px;
+    margin: 0 0 6px;
+  }
+  h2 {
+    font-size: clamp(1.15rem, 5.25vw, 1.48rem);
+  }
+  .key,
+  .turntools button {
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+  .dot {
+    width: 15px;
+    height: 15px;
+    margin-left: 3px;
+  }
+  .turntools {
+    gap: 15px;
+  }
+  .row {
+    gap: clamp(5px, 1.8vw, 9px);
+  }
+  .card {
+    aspect-ratio: 0.617;
+    border-radius: 6px;
+  }
+  .card:after {
+    inset: 2px;
+    border-radius: 3px;
+  }
+  .cardname,
+  .visitor .cardname {
+    font-size: clamp(0.75rem, 15.25cqw, 1.15rem);
+    letter-spacing: -0.047em;
+    margin: 5cqw 0 0;
+  }
+  .cardname {
+    font-size: 16cqw;
+  }
+  .price {
+    font-size: clamp(0.72rem, 12.8cqw, 1rem);
+    padding: 3cqw 4cqw;
+    border-radius: 0 0 5px 0;
+  }
+  .trade {
+    font-size: 13.95cqw;
+    margin-top: 2.4cqw;
+  }
+  .stamps {
+    margin: auto auto 7cqw;
+    width: 92%;
+    gap: 3.4%;
+  }
+  .mark {
+    font-size: 12.6cqw;
+    width: 19.4cqw;
+  }
+  .visitor .portrait {
+    height: 46.5%;
+  }
+  .visitor .type {
+    width: 26cqw;
+    height: 26cqw;
+    font-size: 16cqw;
+    border-radius: 0 0 5px 0;
+  }
+  .effect {
+    font-size: clamp(0.675rem, 13.55cqw, 0.92rem);
+    line-height: 1.105;
+    margin: 3cqw 4cqw 5cqw;
+    padding: 1cqw 0;
+    letter-spacing: -0.026em;
+    font-weight: 590;
+  }
+  .card.chosen,
+  .card.over {
+    outline-width: 2px;
+    outline-offset: 2px;
+    transform: translateY(-4px);
+  }
+  .card.available,
+  .card.target {
+    outline-width: 1.5px;
+    outline-offset: 1px;
+  }
+  .night {
+    padding: 12px;
+    gap: 10px;
+    margin: 5px 0 0;
+  }
+  .night:after {
+    inset: 4px;
+  }
+  .night .kicker {
+    font-size: 0.72rem;
+  }
+  .pair .coin {
+    width: clamp(34px, 10vw, 47px);
+    height: clamp(34px, 10vw, 47px);
+    border-width: 1.5px;
+  }
+  .calendar svg {
+    width: 18px;
+    height: 18px;
+  }
+  .eventtext strong {
+    font-size: clamp(0.89rem, 3.9vw, 1.08rem);
+    line-height: 1.15;
+  }
+  .effectNight {
+    display: none;
+  }
+  .players {
+    padding-bottom: 5px;
+  }
+  .action {
+    padding-top: 10px;
+    gap: 4px;
+    text-align: center;
+  }
+  .actiontext p,
+  .selecting .actiontext p {
+    font-size: 0.85rem;
+  }
+  .actiontext b {
+    font-size: 0.97rem;
+  }
+  .actiontext .kicker {
+    display: none;
+  }
+  .actiontext {
+    gap: 3px;
+    align-items: center;
+  }
+  .actiontext p {
+    order: 1;
+  }
+  .actiontext:has(b) p {
+    max-width: 100%;
+  }
+  .advice {
+    background: none;
+    border: none;
+    font-size: 0.85rem;
+    min-height: 40px;
+  }
+  .selecting .action {
+    padding-block: 10px max(var(--b), 12px);
+    text-align: left;
+    gap: 9px;
+  }
+  .selecting .actiontext {
+    align-items: flex-start;
+  }
+  .selecting:not(.previewing) .actiontext b {
+    padding-right: 52px;
+  }
+  .previewing .actiontext .kicker {
+    display: flex;
+  }
+  .previewing .actiontext {
+    gap: 4px;
+  }
+  .selecting .action > .cancel {
+    top: 0;
+    font-size: 0.8rem;
+    min-height: 38px;
+  }
+  .twobuttons .primary {
+    min-height: 44px;
+  }
+  dialog article {
+    padding: 17px;
+  }
+  dialog .top {
+    padding-left: 17px;
+  }
+  .guest {
+    font-size: 0.9rem;
+  }
+  .intro {
+    gap: 12px;
+  }
+  .intro .coin {
+    width: 62px;
+    height: 62px;
+  }
+  .legendfull {
+    font-size: 0.82rem;
+    gap: 5px;
+  }
+  .final {
+    padding: 14px;
+    gap: 10px;
+  }
+  .final .coin {
+    display: none;
+  }
+  .final h2 {
+    font-size: 1.1rem;
+  }
+}
+@media (max-width: 370px) {
+  .tool {
+    width: 37px;
+    min-width: 37px;
+    height: 38px;
+  }
+  .key {
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+  .effect {
+    font-size: 13.5cqw;
+  }
+  .visitor .cardname {
+    font-size: 15.15cqw;
+  }
+  .legendfull {
+    font-size: 0.73rem;
+  }
+}
+@media (max-width: 600px) and (max-height: 740px) {
+  header {
+    height: 72px;
+  }
+  main {
+    gap: 5px;
+  }
+  .night {
+    margin-top: 2px;
+  }
+  .actiontext {
+    gap: 2px;
+  }
+  .actiontext p {
+    font-size: 0.8rem;
+  }
+  .heading {
+    height: 31px;
+    min-height: 31px;
+  }
+}
+
+@media (min-width: 901px) {
+  .actiontext .result {
+    display: none;
+  }
+  .previewing .actiontext .breakdown {
+    font-variant-numeric: tabular-nums;
+  }
+  main {
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+    align-items: center;
+    min-height: 0;
+  }
+  .score {
+    margin-top: 3px;
+  }
+  .players {
+    align-self: start;
+  }
+  .village {
+    align-self: end;
+  }
+  .finished {
+    grid-template-rows: auto auto;
+  }
+}
+@media (max-width: 900px) {
+  .actiontext .breakdown {
+    display: none;
+  }
+  .actiontext p {
+    max-width: 40em;
+  }
+  .action .advice {
+    min-height: 33px;
+  }
+  .action .kicker {
+    justify-content: center;
+  }
+}
+@media (max-width: 600px) and (min-height: 780px) {
+  .effectNight {
+    display: block;
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+}
+@media (max-width: 600px) and (max-height: 740px) {
+  main {
+    min-height: 0;
+  }
+  .action {
+    padding-top: 7px;
+  }
+}
+@media (display-mode: standalone) and (orientation: portrait) {
+  #app > header {
+    padding-top: 0;
+  }
+  #app main {
+    min-height: 0;
+  }
+}
